@@ -1,0 +1,447 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clara docs - commands and modules</title><meta name="description" content="Every Clara module and command, with examples."><link rel="canonical" href="https://goclara.denelli.in/docs/">
+<meta property="og:title" content="Clara docs - commands and modules"><meta property="og:description" content="Every Clara module and command, with examples."><meta property="og:url" content="https://goclara.denelli.in/docs/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23a855f7'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial' font-weight='800' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0a14;--card:#15132a;--line:#2a2650;--fg:#ecebf7;--mut:#9a98b8;--a:#a855f7;--b:#ff7a45;--c:#38bdf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#2a1457 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#4a1f12 0,transparent 55%),var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--c);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:14px 28px;background:#0b0a14cc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--fg);font-size:18px}
+nav .logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));font-style:normal;color:#fff}
+nav .sp{flex:1}nav a.l{color:var(--mut)}nav a.l:hover{color:var(--fg);text-decoration:none}
+.btn{display:inline-block;padding:11px 20px;border-radius:12px;font-weight:700;border:1px solid var(--line);color:var(--fg);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 8px 30px #a855f755}
+.btn.p{background:linear-gradient(135deg,var(--a),var(--b));border:0;color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:88px 0 56px}
+.hero h1{font-size:60px;line-height:1.05;margin:0 0 18px;letter-spacing:-1.5px}
+.grad{background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:19px;max-width:560px}
+.live{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--mut);font-size:14px;margin-bottom:22px}
+.live b{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 #34d399aa;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px #34d39900}100%{box-shadow:0 0 0 0 #34d39900}}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 80px #a855f722;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.msg{padding:10px 14px;border-radius:14px;margin:8px 0;max-width:88%;font-size:15px}
+.msg.u{background:#2b2757;margin-left:auto}.msg.b{background:#1d1a3a;border:1px solid var(--line)}
+.msg code{color:var(--b)}
+h2{font-size:34px;margin:70px 0 8px;letter-spacing:-.5px}.sub{color:var(--mut);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--a)}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:14.5px}
+.soon{font-size:11px;padding:2px 8px;border-radius:99px;background:#ff7a4533;color:var(--b);margin-left:6px;vertical-align:middle}
+.band{margin:70px 0;padding:34px;border-radius:22px;background:linear-gradient(135deg,#a855f726,#ff7a4526);border:1px solid var(--line);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.band h3{margin:0 0 4px;font-size:24px}.band p{margin:0;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);font-size:14px;text-align:center}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+/* docs */
+.docs{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:36px 0 60px}
+.side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding-right:8px}
+.side h4{margin:0 0 10px;color:var(--mut);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+.side a{display:block;padding:7px 12px;border-radius:9px;color:var(--mut);font-size:14.5px}
+.side a:hover,.side a.on{background:var(--card);color:var(--fg);text-decoration:none}
+.mod{padding:26px 0;border-bottom:1px solid var(--line);scroll-margin-top:84px}
+.mod h2{margin:0 0 12px;font-size:28px}
+.mod p{margin:0 0 12px;color:#d6d4ee}.mod h5{margin:20px 0 8px;font-size:14px;color:var(--b);text-transform:uppercase;letter-spacing:1px}
+.cmd{padding:9px 0;border-bottom:1px dashed #2a265066}.cmd code{color:var(--a);background:#a855f71a;padding:2px 8px;border-radius:7px;font-weight:600}
+pre{background:#100e22;border:1px solid var(--line);border-radius:12px;padding:12px 16px;overflow:auto;color:#ffd7c4;margin:8px 0}
+.ex{color:var(--mut);margin:10px 0 2px}.note{border-left:3px solid var(--b);padding:6px 14px;background:#ff7a4510;border-radius:0 10px 10px 0}
+.hint{color:var(--mut);font-size:15px}
+@media(max-width:860px){.hero,.docs{grid-template-columns:1fr}.hero h1{font-size:42px}.side{position:static;max-height:none}.chat{display:none}}
+</style></head><body><nav><a class="logo" href="/"><i>C</i>Clara</a><span class="sp"></span><a class="l" href="/#features">Features</a><a class="l" href="/docs/">Docs</a><a class="l" href="https://t.me/ClaraSupportChannel">Support</a><a class="btn p" href="https://t.me/goclarabot">Add to Telegram</a></nav>
+<div class="wrap"><div class="docs"><aside class="side"><h4>Modules</h4><a href="#start">Getting started</a><a href="#admin">Admin</a><a href="#antiflood">Antiflood</a><a href="#antiraid">AntiRaid</a><a href="#approval">Approval</a><a href="#bans">Bans</a><a href="#blocklists">Blocklists</a><a href="#captcha">CAPTCHA</a><a href="#clean-commands">Clean Commands</a><a href="#clean-service">Clean Service</a><a href="#connections">Connections</a><a href="#disabling">Disabling</a><a href="#federations">Federations</a><a href="#filters">Filters</a><a href="#formatting">Formatting</a><a href="#greetings">Greetings</a><a href="#import-export">Import/Export</a><a href="#languages">Languages</a><a href="#locks">Locks</a><a href="#log-channels">Log Channels</a><a href="#misc">Misc</a><a href="#notes">Notes</a><a href="#pin">Pin</a><a href="#privacy">Privacy</a><a href="#purges">Purges</a><a href="#reports">Reports</a><a href="#rules">Rules</a><a href="#topics">Topics</a><a href="#warnings">Warnings</a></aside><main><section class="mod" id="start"><h2>Getting started</h2>
+<p>Clara is a Telegram group management bot. Add <a href="https://t.me/goclarabot">@goclarabot</a> to your group, then make her an admin so she can delete messages, restrict users and pin.</p>
+<h5>Quick start</h5><div class="cmd"><code>/start</code> Say hello to Clara in a private chat.</div><div class="cmd"><code>/help</code> Browse every module from the bot itself.</div><div class="cmd"><code>/adminlist</code> Check who the admins are in a group.</div>
+<p class="hint">Commands marked <span class="soon">coming soon</span> below are documented already and are on their way to the live bot. Need help? Join the <a href="https://t.me/ClaraSupportChannel">support channel</a>.</p></section><section class="mod" id="admin"><h2>Admin</h2><p>Make it easy to promote and demote users with the admin module!</p>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/promote &lt;reply/username/mention/userid&gt;</code> Promote a user.</div>
+<div class="cmd"><code>/demote &lt;reply/username/mention/userid&gt;</code> Demote a user.</div>
+<div class="cmd"><code>/adminlist</code> List the admins in the current chat.</div>
+<div class="cmd"><code>/admincache</code> Update the admin cache, to take into account new admins/admin permissions.</div>
+<div class="cmd"><code>/anonadmin &lt;yes/no/on/off&gt;</code> Allow anonymous admins to use all commands without checking their permissions. Not recommended.</div>
+<div class="cmd"><code>/adminerror &lt;yes/no/on/off&gt;</code> Send error messages when normal users use admin commands. Default: on.</div>
+<p>Sometimes, you promote or demote an admin manually, and Clara doesn&#x27;t realise it immediately. This is because to avoid spamming telegram servers, admin status is cached locally.<br>This means that you sometimes have to wait a few minutes for admin rights to update. If you want to update them immediately, you can use the /admincache command; that&#x27;ll force Clara to check who the admins are again.</p></section><section class="mod" id="antiflood"><h2>Antiflood</h2><p>You know how sometimes, people join, send 100 messages, and ruin your chat? With antiflood, that happens no more!</p>
+<p>Antiflood allows you to take action on users that send more than x messages in a row. Actions are: ban/mute/kick/tban/tmute</p>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/flood</code> Get the current antiflood settings</div>
+<div class="cmd"><code>/setflood &lt;number/off/no&gt;</code> Set the number of consecutive messages to trigger antiflood. Set to &#x27;0&#x27;, &#x27;off&#x27;, or &#x27;no&#x27; to disable.</div>
+<div class="cmd"><code>/setfloodtimer &lt;count&gt; &lt;duration&gt;</code> Set the number of messages and time required for timed antiflood to take action on a user. Set to just &#x27;off&#x27; or &#x27;no&#x27; to disable.</div>
+<div class="cmd"><code>/floodmode &lt;action type&gt;</code> Choose which action to take on a user who has been flooding. Possible actions: ban/mute/kick/tban/tmute</div>
+<div class="cmd"><code>/clearflood &lt;yes/no/on/off&gt;</code> Whether to delete the messages that triggered the flood.</div>
+<h5>Examples</h5>
+<div class="cmd">Set antiflood to trigger after 7 messages:</div>
+<pre>/setflood 7</pre>
+<div class="cmd">Disable antiflood:</div>
+<pre>/setflood off</pre>
+<div class="cmd">Set timed antiflood to trigger after 10 messages in 30 seconds:</div>
+<pre>/setfloodtimer 10 30s</pre>
+<div class="cmd">Disabled timed antiflood:</div>
+<pre>/setfloodtimer off</pre>
+<div class="cmd">Set the antiflood action to mute:</div>
+<pre>/floodmode mute</pre>
+<div class="cmd">Set the antiflood action to a 3 day ban:</div>
+<pre>/floodmode tban 3d</pre></section><section class="mod" id="antiraid"><h2>AntiRaid</h2><p>Some people on telegram find it entertaining to &quot;raid&quot; chats. During a raid, hundreds of users join a chat to spam.</p>
+<p>The antiraid module allows you to quickly stop anyone from joining when such a raid is happening.<br>All new joins will be temporarily banned for the next few hours, allowing you to wait out the spam attack until the trolls stop.</p>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/antiraid &lt;optional time/off/no&gt;</code> Toggle antiraid. All new joins will be temporarily banned for the next few hours.</div>
+<div class="cmd"><code>/raidtime &lt;time&gt;</code> View or set the desired antiraid duration. Default 6h.</div>
+<div class="cmd"><code>/raidactiontime &lt;time&gt;</code> View or set the time for antiraid to tempban users for. Default 1h.</div>
+<div class="cmd"><code>/autoantiraid &lt;number/off/no&gt;</code> Set the number of joins per minute after which to enable automatic antiraid. Set to &#x27;0&#x27;, &#x27;off&#x27;, or &#x27;no&#x27; to disable.</div>
+<h5>Examples</h5>
+<div class="cmd">Enable antiraid for 3 hours:</div>
+<pre>/antiraid 3h</pre>
+<div class="cmd">Disable antiraid:</div>
+<pre>/antiraid off</pre>
+<div class="cmd">Automatically enable antiraid if over 15 users join in under a minute:</div>
+<pre>/autoantiraid 15</pre>
+<div class="cmd">Disable automatic antiraid:</div>
+<pre>/autoantiraid off</pre></section><section class="mod" id="approval"><h2>Approval<span class="soon">coming soon</span></h2><p>Sometimes, you might trust a user not to send unwanted content.<br>Maybe not enough to make them admin, but you might be ok with locks, blocklists, and antiflood not applying to them.</p>
+<p>That&#x27;s what approvals are for - approve of trustworthy users to allow them to send </p>
+<h5>User commands</h5>
+<div class="cmd"><code>/approval</code> Check a user&#x27;s approval status in this chat.</div>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/approve</code> Approve of a user. Locks, blocklists, and antiflood won&#x27;t apply to them anymore.</div>
+<div class="cmd"><code>/unapprove</code> Unapprove of a user. They will now be subject to locks, blocklists, and antiflood again.</div>
+<div class="cmd"><code>/approved</code> List all approved users.</div>
+<div class="cmd"><code>/unapproveall</code> Unapprove ALL users in a chat. This cannot be undone.</div></section><section class="mod" id="bans"><h2>Bans</h2><p>Some people need to be publicly banned; spammers, annoyances, or just trolls.</p>
+<p>This module allows you to do that easily, by exposing some common actions, so everyone will see!</p>
+<h5>User commands</h5>
+<div class="cmd"><code>/kickme</code> Users that use this, kick themselves.</div>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/ban</code> Ban a user.</div>
+<div class="cmd"><code>/dban</code> Ban a user by reply, and delete their message.</div>
+<div class="cmd"><code>/sban</code> Silently ban a user, and delete your message.</div>
+<div class="cmd"><code>/tban: Temporarily ban a user. Example time values</code> 4m = 4 minutes, 3h = 3 hours, 6d = 6 days, 5w = 5 weeks.</div>
+<div class="cmd"><code>/unban</code> Unban a user.</div>
+<div class="cmd"><code>/mute</code> Mute a user.</div>
+<div class="cmd"><code>/dmute</code> Mute a user by reply, and delete their message.</div>
+<div class="cmd"><code>/smute</code> Silently mute a user, and delete your message.</div>
+<div class="cmd"><code>/tmute: Temporarily mute a user. Example time values</code> 4m = 4 minutes, 3h = 3 hours, 6d = 6 days, 5w = 5 weeks.</div>
+<div class="cmd"><code>/unmute</code> Unmute a user.</div>
+<div class="cmd"><code>/kick</code> Kick a user.</div>
+<div class="cmd"><code>/dkick</code> Kick a user by reply, and delete their message.</div>
+<div class="cmd"><code>/skick</code> Silently kick a user, and delete your message.</div>
+<h5>Examples</h5>
+<div class="cmd">Mute the user with username &#x27;@username&#x27; for two hours.</div>
+<pre>/tmute @username 2h</pre>
+<div class="cmd">Silently ban the user with ID 1234 for two hours.</div>
+<pre>/sban 1234 2h</pre></section><section class="mod" id="blocklists"><h2>Blocklists</h2><p>Want to stop people asking stupid questions? or ban anyone saying censored words? Blocklists is the module for you!</p>
+<p>From blocking rude words, filenames/extensions, to specific emoji, everything is possible.</p>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/addblocklist &lt;blocklist trigger&gt; &lt;reason&gt;</code> Add a blocklist trigger. You can blocklist an entire sentence by putting it in &quot;quotes&quot;.</div>
+<div class="cmd"><code>/rmblocklist &lt;blocklist trigger&gt;</code> Remove a blocklist trigger.</div>
+<div class="cmd"><code>/unblocklistall</code> Remove all blocklist triggers - chat creator only.</div>
+<div class="cmd"><code>/blocklist</code> List all blocklisted items.</div>
+<div class="cmd"><code>/blocklistmode &lt;blocklist mode&gt;</code> Set the desired action to take when someone says a blocklisted item. Available: nothing/ban/mute/kick/warn/tban/tmute.</div>
+<div class="cmd"><code>/blocklistdelete &lt;yes/no/on/off&gt;</code> Set whether blocklisted messages should be deleted. Default: on.</div>
+<div class="cmd"><code>/setblocklistreason &lt;reason&gt;</code> Set the default blocklist reason to warn people with.</div>
+<div class="cmd"><code>/resetblocklistreason</code> Reset the default blocklist reason to default - nothing.</div>
+<h5>Top tip</h5>
+<p>Blocklists allow you to use some modifiers to match &quot;unknown&quot; characters. The following patterns can be used:</p>
+<div class="cmd">? matches a single occurrence of any non-whitespace character.</div>
+<div class="cmd">* matches any number of any non-whitespace character. If you want to blocklist urls, this will allow you to match the full thing.</div>
+<div class="cmd">** matches any number of any character (including spaces).</div></section><section class="mod" id="captcha"><h2>CAPTCHA</h2><p>Some chats get a lot of users joining just to spam. This could be because they&#x27;re trolls, or part of a spam network.<br>To slow them down, you could try enabling CAPTCHAs. New users joining your chat will be required to complete a test to confirm that they&#x27;re real people.&#x27;</p>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/captcha &lt;yes/no/on/off&gt;</code> All users that join will need to solve a CAPTCHA. This proves they aren&#x27;t a bot! If you use join requests, the CAPTCHA will be sent in PM.</div>
+<div class="cmd"><code>/captchamode &lt;button/math/text/text2&gt;</code> Choose which CAPTCHA type to use for your chat.</div>
+<div class="cmd"><code>/captcharules &lt;yes/no/on/off&gt;</code> Require new users accept the rules before being able to speak in the chat.</div>
+<div class="cmd"><code>/captchamutetime &lt;Xw/d/h/m&gt;</code> Unmute new users after X time. If a user hasn&#x27;t solved the CAPTCHA yet, they get automatically unmuted after this period.</div>
+<div class="cmd"><code>/captchakick &lt;yes/no/on/off&gt;</code> Kick users that haven&#x27;t solved the CAPTCHA. In the case of JoinRequests, users will be dismissed.</div>
+<div class="cmd"><code>/captchakicktime &lt;Xw/d/h/m&gt;</code> Set the time after which to kick CAPTCHA&#x27;d users.</div>
+<div class="cmd"><code>/setcaptchatext &lt;text&gt;</code> Customise the CAPTCHA button.</div>
+<div class="cmd"><code>/resetcaptchatext</code> Reset the CAPTCHA button to the default text.</div>
+<h5>Examples</h5>
+<div class="cmd">Enable CAPTCHAs</div>
+<pre>/captcha on</pre>
+<div class="cmd">Change the CAPTCHA mode to text.</div>
+<pre>/captchamode text</pre>
+<div class="cmd">Enable CAPTCHA rules, forcing users to read the rules before being allowed to speak.</div>
+<pre>/captcharules on</pre>
+<div class="cmd">Disable captcha time; users will stay muted until they solve the captcha.</div>
+<pre>/captchamutetime off</pre>
+<h5>NOTE</h5>
+<p>For CAPTCHAs to be enabled, you MUST have enabled welcome messages. If you disable welcome messages, CAPTCHAs will also stop.</p></section><section class="mod" id="clean-commands"><h2>Clean Commands</h2><p>Keep your chat clean by cleaning up commands from both users and admins!</p>
+<p>This module allows you to delete certain command categories, for both users and admins, to ensure your chat is kept clean.<br>For example, you might choose to delete all user commands; this will stop users from accidentally pressing on blue-text commands in other people&#x27;s messages.</p>
+<p>Available options are:</p>
+<div class="cmd">all: Delete ALL commands sent to the group.</div>
+<div class="cmd">admin: Delete any admin-only commands sent to the group (eg /ban, /mute, or any settings changes).</div>
+<div class="cmd">user: Delete any user commands sent to the group (eg /id, /info, or /get). These commands will also be cleaned when admins use them.</div>
+<div class="cmd">other: Delete any commands which aren&#x27;t recognised as being valid Clara commands.</div>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/cleancommand &lt;type&gt;</code> Select which command types to delete.</div>
+<div class="cmd"><code>/keepcommand &lt;type&gt;</code> Select which command types to stop deleting.</div>
+<div class="cmd"><code>/cleancommandtypes</code> List the different command types which can be cleaned.</div>
+<h5>Examples</h5>
+<div class="cmd">Delete all commands, but still respond to them:</div>
+<pre>/cleancommand all</pre>
+<div class="cmd">Delete all users commands (but still respond), as well as commands for other bots:</div>
+<pre>/cleancommand user other</pre>
+<div class="cmd">Stop deleting all commands:</div>
+<pre>/keepcommand all</pre>
+<p class="note">Note: If you are looking to stop your users from using any commands altogether, and don&#x27;t want Clara to reply to them, have a look at the locks module instead. You may also want to set up log channels, to track the settings changes that your admins are making!</p></section><section class="mod" id="clean-service"><h2>Clean Service</h2><p>Clean up automated telegram service messages! The available categories are:</p>
+<div class="cmd">all: All service messages.</div>
+<div class="cmd">join: When a new user joins, or is added. eg: &#x27;X joined the chat&#x27;</div>
+<div class="cmd">leave: When a user leaves, or is removed. eg: &#x27;X left the chat&#x27;</div>
+<div class="cmd">other: Miscellaneous items; such as chat boosts, successful telegram payments, proximity alerts, webapp messages, message auto deletion changes, or checklist updates.</div>
+<div class="cmd">photo: When chat photos or chat backgrounds are changed.</div>
+<div class="cmd">pin: When a new message is pinned. eg: &#x27;X pinned a message&#x27;</div>
+<div class="cmd">title: When chat or topic titles are changed.</div>
+<div class="cmd">videochat: When a video chat action occurs - eg starting, ending, scheduling, or adding members to the call.</div>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/cleanservice &lt;type/yes/no/on/off&gt;</code> Select which service messages to delete.</div>
+<div class="cmd"><code>/keepservice &lt;type&gt;</code> Select which service messages to stop deleting.</div>
+<div class="cmd"><code>/nocleanservice &lt;type&gt;</code> (same as keepservice)</div>
+<div class="cmd"><code>/cleanservicetypes</code> List all the available service messages, with a brief explanation.</div>
+<h5>Examples</h5>
+<div class="cmd">Stop all telegram service messages:</div>
+<pre>/cleanservice all</pre>
+<div class="cmd">Stop telegrams &#x27;x joined the chat&#x27; messages:</div>
+<pre>/cleanservice join</pre>
+<div class="cmd">Keep telegrams &#x27;x pinned a message&#x27; messages:</div>
+<pre>/keepservice pin</pre></section><section class="mod" id="connections"><h2>Connections</h2><p>Sometimes, you just want to add some notes and filters to a group chat, but you don&#x27;t want everyone to see; This is where connections come in...</p>
+<p>This allows you to connect to a chat&#x27;s database, and add things to it without the chat knowing about it! For obvious reasons, you need to be an admin to add things; but any member can view your data. (banned/kicked users can&#x27;t!)</p>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/connect &lt;chatid/username&gt;</code> Connect to the specified chat, allowing you to view/edit contents.</div>
+<div class="cmd"><code>/disconnect</code> Disconnect from the current chat.</div>
+<div class="cmd"><code>/reconnect</code> Reconnect to the previously connect chat</div>
+<div class="cmd"><code>/connection</code> See information about the currently connected chat.</div>
+<h5>Tips</h5>
+<div class="cmd">Connect to a chat by ID (obtained from /id).</div>
+<pre>/connect -1001235155926</pre>
+<div class="cmd">Connect to a chat by username.</div>
+<pre>/connect @ClaraSupportChat</pre>
+<div class="cmd">When in a group, the connect command will create a connection to the current chat.</div>
+<pre>(in a group) /connect</pre>
+<div class="cmd">When in private, the connect command will list recently connected chats.</div>
+<pre>(in private) /connect</pre>
+<p>You can retrieve the chat id by using the /id command in your chat. Don&#x27;t be surprised if the id is negative; all super groups have negative ids.</p></section><section class="mod" id="disabling"><h2>Disabling</h2><p>Not everyone wants every feature that Clara offers. Some commands are best left unused; to avoid spam and abuse.</p>
+<p>This allows you to disable some commonly used commands, so no one can use them. It&#x27;ll also allow you to autodelete them, stopping people from bluetexting.</p>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/disable &lt;commandname&gt;</code> Stop users from using &quot;commandname&quot; in this group.</div>
+<div class="cmd"><code>/enable &lt;commandname&gt;</code> Allow users from using &quot;commandname&quot; in this group.</div>
+<div class="cmd"><code>/disableable</code> List all disableable commands.</div>
+<div class="cmd"><code>/disabledel &lt;yes/no/on/off&gt;</code> Delete disabled commands when used by non-admins.</div>
+<div class="cmd"><code>/disableadmin &lt;yes/no/on/off&gt;</code> Stop admins from using disabled commands too.</div>
+<div class="cmd"><code>/disabled</code> List the disabled commands in this chat.</div>
+<h5>Examples</h5>
+<div class="cmd">Stop people from using the info command:</div>
+<pre>/disable info</pre>
+<div class="cmd">Enable the info command (eg, undo a disable):</div>
+<pre>/enable info</pre>
+<div class="cmd">Disable all commands listed in the /disableable:</div>
+<pre>/disable all</pre>
+<div class="cmd">Delete disabled commands that get used:</div>
+<pre>/disabledel on</pre>
+<div class="cmd">Make sure that disabled commands are also disabled for admins:</div>
+<pre>/disableadmin on</pre>
+<h5>Note</h5>
+<p>By default, disabling a command only disables it for non-admins. To stop admins from using disabled commands too, check the /disableadmin toggle.<br>Disabled commands are still accessible through the /connect feature.</p></section><section class="mod" id="federations"><h2>Federations<span class="soon">coming soon</span></h2><p>Ah, group management. It&#x27;s all fun and games, until you start getting spammers in, and you need to ban them. Then you need to start banning more, and more, and it gets painful.<br>But then you have multiple groups, and you don&#x27;t want these spammers in any of your groups - how can you deal? Do you have to ban them manually, in all your groups?</p>
+<p>No more! With federations, you can make a ban in one chat overlap to all your other chats.<br>You can even appoint federation admins, so that your trustworthiest admins can ban across all the chats that you want to protect.</p></section><section class="mod" id="filters"><h2>Filters</h2><p>Make your chat more lively with filters; The bot will reply to certain words!</p>
+<p>Filters are case insensitive; every time someone says your trigger words, Clara will reply something else! can be used to create your own commands, if desired.</p>
+<h5>Commands</h5>
+<div class="cmd"><code>/filter &lt;trigger&gt; &lt;reply&gt;</code> Every time someone says &quot;trigger&quot;, the bot will reply with &quot;sentence&quot;. For multiple word filters, quote the trigger.</div>
+<div class="cmd"><code>/filters</code> List all chat filters.</div>
+<div class="cmd"><code>/stop &lt;trigger&gt;</code> Stop the bot from replying to &quot;trigger&quot;.</div>
+<div class="cmd"><code>/stopall</code> Stop ALL filters in the current chat. This cannot be undone.</div></section><section class="mod" id="formatting"><h2>Formatting</h2><p>Clara supports a large number of formatting options to make your messages more expressive. Take a look!</p></section><section class="mod" id="greetings"><h2>Greetings</h2><p>Give your members a warm welcome with the greetings module! Or a sad goodbye... Depends!</p>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/welcome &lt;yes/no/on/off&gt;</code> Enable/disable welcomes messages.</div>
+<div class="cmd"><code>/goodbye &lt;yes/no/on/off&gt;</code> Enable/disable goodbye messages.</div>
+<div class="cmd"><code>/setwelcome &lt;text&gt;</code> Set a new welcome message. Supports markdown, buttons, and fillings.</div>
+<div class="cmd"><code>/resetwelcome</code> Reset the welcome message.</div>
+<div class="cmd"><code>/setgoodbye &lt;text&gt;</code> Set a new goodbye message. Supports markdown, buttons, and fillings.</div>
+<div class="cmd"><code>/resetgoodbye</code> Reset the goodbye message.</div>
+<div class="cmd"><code>/cleanwelcome &lt;yes/no/on/off&gt;</code> Delete old welcome messages after 5 minutes, or when a new person joins.</div></section><section class="mod" id="import-export"><h2>Import/Export</h2><p>Some people just want to see the world burn. Others, just want to have a way of grouping their chat data in one place so they can export their configuration to other chats!</p>
+<p>Clara allows you to import/export settings for chat, so you can quickly set up other chats using a preexisting template. Instead of setting the same settings over and over again in different chats, you can use this feature to copy the general configuration across groups.<br>The generated file is in standard JSON format, so if there are any settings you don&#x27;t want to import to your other chats, just open the file and edit it before importing.<br>Exporting settings can be done by any administrator, but for security reasons, importing can only be done by the group creator.</p>
+<p>The following modules will have their data exported:</p>
+<div class="cmd">admin</div>
+<div class="cmd">antiflood</div>
+<div class="cmd">blocklists</div>
+<div class="cmd">clean_command</div>
+<div class="cmd">clean_service</div>
+<div class="cmd">disabled</div>
+<div class="cmd">federations</div>
+<div class="cmd">filters</div>
+<div class="cmd">greetings</div>
+<div class="cmd">locks</div>
+<div class="cmd">notes</div>
+<div class="cmd">pins</div>
+<div class="cmd">raids</div>
+<div class="cmd">reports</div>
+<div class="cmd">rules</div>
+<div class="cmd">translations</div>
+<div class="cmd">warns</div>
+<h5>Chat owner commands</h5>
+<div class="cmd"><code>/export</code> Generate a file containing all your chat data.</div>
+<div class="cmd"><code>/import</code> Import the settings in the replied to data file.</div>
+<div class="cmd"><code>/reset</code> Reset all the chat settings. This means removing all settings; federation, blocklist, filters, notes, greetings, etc.</div>
+<h5>Examples</h5>
+<div class="cmd">To export only specific categories, use:</div>
+<pre>/export notes filters</pre>
+<div class="cmd">Or, to import only specific categories from a file, use:</div>
+<pre>/import rules greetings</pre>
+<p class="note">Note: To avoid abuse, this command is heavily rate limited; this is to make sure that people importing/exporting data don&#x27;t slow down the bot.</p></section><section class="mod" id="languages"><h2>Languages</h2><p>Not every group speaks fluent english; some groups would rather have Clara respond in their own language.</p>
+<p>This is where translations come in; you can change the language of the bot&#x27;s replies to be in the language of your choice!</p>
+<p>Available languages are:</p>
+<div class="cmd">AR (العربية)</div>
+<div class="cmd">AZ (azərbaycan)</div>
+<div class="cmd">BE (беларуская)</div>
+<div class="cmd">BG (български)</div>
+<div class="cmd">CA (català)</div>
+<div class="cmd">DE (Deutsch)</div>
+<div class="cmd">EL (Ελληνικά)</div>
+<div class="cmd">EN-GB (British English)</div>
+<div class="cmd">EN-PT (Pirate)</div>
+<div class="cmd">ES (español)</div>
+<div class="cmd">ES-AR (español)</div>
+<div class="cmd">ES-CO (español)</div>
+<div class="cmd">FA (فارسی)</div>
+<div class="cmd">FI (suomi)</div>
+<div class="cmd">FIL (Filipino)</div>
+<div class="cmd">FR (français)</div>
+<div class="cmd">HE (עברית)</div>
+<div class="cmd">HI (हिन्दी)</div>
+<div class="cmd">HU (magyar)</div>
+<div class="cmd">ID (Indonesia)</div>
+<div class="cmd">IT (italiano)</div>
+<div class="cmd">KO (한국어)</div>
+<div class="cmd">ML-IN (മലയാളം)</div>
+<div class="cmd">MS (Melayu)</div>
+<div class="cmd">NL (Nederlands)</div>
+<div class="cmd">PL (polski)</div>
+<div class="cmd">PT (português europeu)</div>
+<div class="cmd">PT-BR (português)</div>
+<div class="cmd">RO (română)</div>
+<div class="cmd">RU (русский)</div>
+<div class="cmd">SR (српски)</div>
+<div class="cmd">SR-CS (srpskohrvatski)</div>
+<div class="cmd">TA (தமிழ்)</div>
+<div class="cmd">TE (తెలుగు)</div>
+<div class="cmd">TR (Türkçe)</div>
+<div class="cmd">UK (українська)</div>
+<div class="cmd">UZ (o‘zbek)</div>
+<div class="cmd">VI (Tiếng Việt)</div>
+<div class="cmd">ZH-CN (中文)</div>
+<div class="cmd">ZH-TW (繁體中文)</div>
+<p class="note">Note: The /help and /start commands are not translated.</p>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/setlang &lt;language&gt;</code> Set the bot language.</div></section><section class="mod" id="locks"><h2>Locks</h2><p>Do stickers annoy you? or want to avoid people sharing links? or pictures? You&#x27;re in the right place!</p>
+<p>The locks module allows you to lock away some common items in the Telegram world; the bot will automatically delete them!</p>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/lock &lt;item(s)&gt;</code> Lock one or more items. Now, only admins can use this type!</div>
+<div class="cmd"><code>/unlock &lt;item(s)&gt;</code> Unlock one or more items. Everyone can use this type again!</div>
+<div class="cmd"><code>/locks</code> List currently locked items.</div>
+<div class="cmd"><code>/lockwarns &lt;yes/no/on/off&gt;</code> Enabled or disable whether a user should be warned when using a locked item.</div>
+<div class="cmd"><code>/locktypes</code> Show the list of all lockable items.</div>
+<div class="cmd"><code>/allowlist &lt;url/id/command/@username(s)&gt;</code> Allowlist a URL, group ID, channel @, bot @, command, cashtag, or stickerpack link to stop them being deleted by URL, forward, invitelink, inline, command, externalreply, anonchannel, cashtag, and sticker locks. Separate these with a space to add multiple items at once. If no arguments are given, returns the current allowlist.</div>
+<div class="cmd"><code>/rmallowlist &lt;url/id/@channelname(s)&gt;</code> Remove an item from the allowlist - url, invitelink, and forward locking will now take effect on messages containing it again. Separate with a space to remove multiple items.</div>
+<div class="cmd"><code>/rmallowlistall</code> Remove all allowlisted items.</div></section><section class="mod" id="log-channels"><h2>Log Channels</h2><p>Recent actions are nice, but they don&#x27;t help you log every action taken by the bot. This is why you need log channels!</p>
+<p>Log channels can help you keep track of exactly what the other admins are doing. Bans, Mutes, warns, notes - everything can be moderated.</p>
+<p>Setting a log channel is done by the following steps:<br> - Add Clara to your channel, as an admin. This is done via the &quot;add administrators&quot; tab.<br> - Send /setlog to your channel.<br> - Forward the /setlog command to the group you wish to be logged.<br> - Congrats! all done :)</p>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/logchannel</code> Get the name of the current log channel.</div>
+<div class="cmd"><code>/setlog</code> Set the log channel for the current chat.</div>
+<div class="cmd"><code>/unsetlog</code> Unset the log channel for the current chat.</div>
+<div class="cmd"><code>/log &lt;category&gt;</code> Enable a log category - actions of that type will now be logged.</div>
+<div class="cmd"><code>/nolog &lt;category&gt;</code> Disable a log category - actions of that type will no longer be logged.</div>
+<div class="cmd"><code>/logcategories</code> List all support categories, with information on what they refer to.</div></section><section class="mod" id="misc"><h2>Misc</h2><p>An &quot;odds and ends&quot; module for small, simple commands which don&#x27;t really fit anywhere.</p>
+<h5>Commands</h5>
+<div class="cmd"><code>/runs</code> Respond with a randomly generated &quot;run away&quot; string.</div>
+<div class="cmd"><code>/id</code> Get the ID of a user, group, or channel. Can be used by reply, username, or mention.</div>
+<div class="cmd"><code>/info</code> Get a user&#x27;s info.</div>
+<div class="cmd"><code>/donate</code> Donate to the bot creator.</div>
+<div class="cmd"><code>/markdownhelp</code> Information on how to use markdown with the bot. PM only.</div>
+<div class="cmd"><code>/limits</code> Show the bot&#x27;s limits.</div></section><section class="mod" id="notes"><h2>Notes</h2><p>Save data for future users with notes!</p>
+<p>Notes are great to save random tidbits of information; a phone number, a nice gif, a funny picture - anything!</p>
+<h5>User commands</h5>
+<div class="cmd"><code>/get &lt;notename&gt;</code> Get a note.</div>
+<div class="cmd">#notename: Same as /get.</div>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/save &lt;notename&gt; &lt;note text&gt;</code> Save a new note called &quot;word&quot;. Replying to a message will save that message. Even works on media!</div>
+<div class="cmd"><code>/clear &lt;notename&gt;</code> Delete the associated note.</div>
+<div class="cmd"><code>/notes</code> List all notes in the current chat.</div>
+<div class="cmd"><code>/saved</code> Same as /notes.</div>
+<div class="cmd"><code>/clearall</code> Delete ALL notes in a chat. This cannot be undone.</div>
+<div class="cmd"><code>/privatenotes</code> Whether or not to send notes in PM. Will send a message with a button which users can click to get the note in PM.</div></section><section class="mod" id="pin"><h2>Pin</h2><p>All the pin related commands can be found here; keep your chat up to date on the latest news with a simple pinned message!</p>
+<h5>User commands</h5>
+<div class="cmd"><code>/pinned</code> Get the current pinned message.</div>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/pin</code> Pin the message you replied to. Add &#x27;loud&#x27; or &#x27;notify&#x27; to send a notification to group members.</div>
+<div class="cmd"><code>/permapin &lt;text&gt;</code> Pin a custom message through the bot. This message can contain markdown, buttons, and all the other cool features.</div>
+<div class="cmd"><code>/unpin</code> Unpin the current pinned message. If used as a reply, unpins the replied to message.</div>
+<div class="cmd"><code>/unpinall</code> Unpins all pinned messages.</div>
+<div class="cmd"><code>/antichannelpin &lt;yes/no/on/off&gt;</code> Don&#x27;t let telegram auto-pin linked channels. If no arguments are given, shows current setting.</div>
+<div class="cmd"><code>/cleanlinked &lt;yes/no/on/off&gt;</code> Delete messages sent by the linked channel.</div></section><section class="mod" id="privacy"><h2>Privacy</h2><p>The privacy module allows you to see the bot privacy policy, as well as view and delete the data the bot stores about you.</p>
+<p>The single command which can only be used in PM:</p>
+<div class="cmd"><code>/privacy</code> Provides all the tools relating to privacy, such as listing the privacy policy, retrieving, and deleting your data.</div></section><section class="mod" id="purges"><h2>Purges</h2><p>Need to delete lots of messages? That&#x27;s what purges are for!</p>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/purge</code> Delete all messages from the replied to message, to the current message.</div>
+<div class="cmd"><code>/purge &lt;X&gt;</code> Delete the following X messages after the replied to message.</div>
+<div class="cmd"><code>/spurge</code> Same as purge, but doesn&#x27;t send the final confirmation message.</div>
+<div class="cmd"><code>/del</code> Deletes the replied to message.</div>
+<div class="cmd"><code>/purgefrom</code> Reply to a message to mark the message as where to purge from - this should be used followed by a /purgeto.</div>
+<div class="cmd"><code>/purgeto</code> Delete all messages between the replied to message, and the message marked by the latest /purgefrom.</div>
+<h5>Examples</h5>
+<div class="cmd">Delete all messages from the replied to message, until now.</div>
+<pre>/purge</pre>
+<div class="cmd">Mark the first message to purge from (as a reply).</div>
+<pre>/purgefrom</pre>
+<div class="cmd">Mark the message to purge to (as a reply). All messages between the previously marked /purgefrom and the newly marked /purgeto will be deleted.</div>
+<pre>/purgeto</pre></section><section class="mod" id="reports"><h2>Reports</h2><p>We&#x27;re all busy people who don&#x27;t have time to monitor our groups 24/7. But how do you react if someone in your group is spamming?</p>
+<p>Presenting reports; if someone in your group thinks someone needs reporting, they now have an easy way to call all admins.</p>
+<h5>User commands</h5>
+<div class="cmd"><code>/report</code> Reply to a message to report it for admins to review.</div>
+<div class="cmd">admin: Same as /report</div>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/reports &lt;yes/no/on/off&gt;</code> Enable/disable user reports.</div>
+<p>To report a user, simply reply to his message with @admin or /report; Clara will then reply with a message stating that admins have been notified. This message tags all the chat admins; same as if they had been @&#x27;ed.</p>
+<p>Note that the report commands do not work when admins use them; or when used to report an admin. Clara assumes that admins don&#x27;t need to report, or be reported!</p></section><section class="mod" id="rules"><h2>Rules</h2><p>Every chat works with different rules; this module will help make those rules clearer!</p>
+<h5>User commands</h5>
+<div class="cmd"><code>/rules</code> Check the current chat rules.</div>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/setrules &lt;text&gt;</code> Set the rules for this chat. Supports markdown, buttons, fillings, etc.</div>
+<div class="cmd"><code>/privaterules &lt;yes/no/on/off&gt;</code> Enable/disable whether the rules should be sent in private.</div>
+<div class="cmd"><code>/resetrules</code> Reset the chat rules to default.</div>
+<div class="cmd"><code>/setrulesbutton</code> Set the rules button name when using {rules}.</div>
+<div class="cmd"><code>/resetrulesbutton</code> Reset the rules button name from {rules} to default.</div>
+<h5>Examples</h5>
+<div class="cmd">Get the unformatted rules text, to make them easier to edit.</div>
+<pre>/rules noformat</pre>
+<div class="cmd">Set the name of the button to use when using the {rules} filling.</div>
+<pre>/setrulesbutton Press me for the chat rules</pre></section><section class="mod" id="topics"><h2>Topics<span class="soon">coming soon</span></h2><p>Manage your topic settings through Clara!</p>
+<p>Topics introduce lots of small differences to normal supergroups; this could affect how you would usually manage your chat.<br>For example, certain forums might want to customise which topic the bot sends welcome messages in, so they don&#x27;t end up in the default &quot;general&quot; chat.</p>
+<p>You can also use the bot to create, rename, close and delete your topics.</p>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/actiontopic</code> Get the action topic for this forum.</div>
+<div class="cmd"><code>/setactiontopic</code> Set the current topic as the default action topic for this forum.</div>
+<div class="cmd"><code>/newtopic &lt;name&gt;</code> Create a new topic.</div>
+<div class="cmd"><code>/renametopic &lt;name&gt;</code> Rename the current topic.</div>
+<div class="cmd"><code>/closetopic</code> Close the current topic.</div>
+<div class="cmd"><code>/reopentopic</code> Reopen the current closed topic.</div>
+<div class="cmd"><code>/deletetopic</code> Delete the current topic, and all the topic messages. Cannot be undone!</div></section><section class="mod" id="warnings"><h2>Warnings</h2><p>Keep your members in check with warnings; stop them getting out of control!</p>
+<p>If you&#x27;re looking for automated warnings, go read about the blocklist module.</p>
+<h5>Admin commands</h5>
+<div class="cmd"><code>/warn &lt;reason&gt;</code> Warn a user.</div>
+<div class="cmd"><code>/dwarn &lt;reason&gt;</code> Warn a user by reply, and delete their message.</div>
+<div class="cmd"><code>/swarn &lt;reason&gt;</code> Silently warn a user, and delete your message.</div>
+<div class="cmd"><code>/warns</code> See a user&#x27;s warnings.</div>
+<div class="cmd"><code>/rmwarn</code> Remove a user&#x27;s latest warning.</div>
+<div class="cmd"><code>/resetwarn</code> Reset all of a user&#x27;s warnings to 0.</div>
+<div class="cmd"><code>/resetallwarns</code> Delete all the warnings in a chat. All users return to 0 warns.</div>
+<div class="cmd"><code>/warnings</code> Get the chat&#x27;s warning settings.</div>
+<div class="cmd"><code>/warnmode &lt;ban/mute/kick/tban/tmute&gt;</code> View or set the chat&#x27;s warn mode.</div>
+<div class="cmd"><code>/warnlimit &lt;number&gt;</code> View or set the number of warnings before users are punished.</div>
+<div class="cmd"><code>/warntime &lt;time&gt;</code> View or set how long warnings should last. Example time values: 4m = 4 minutes, 3h = 3 hours, 6d = 6 days, 5w = 5 weeks.</div>
+<h5>Examples</h5>
+<div class="cmd">Warn a user.</div>
+<pre>/warn @user For disobeying the rules</pre>
+<div class="cmd">Change the warning limit to 5; after 5 warnings, the warn action will trigger.</div>
+<pre>/warnlimit 5</pre>
+<div class="cmd">Set all warnings to expire after 4 weeks.</div>
+<pre>/warntime 4w</pre>
+<div class="cmd">Disable warn time; warnings will no long expire.</div>
+<pre>/warntime off</pre></section></main></div></div><footer><div class="wrap">&copy; 2026 Shamil Habeeb Nelli. All rights reserved. &middot; <a href="https://github.com/shamilhabeebnelli">GitHub</a> &middot; <a href="https://t.me/ClaraSupportChannel">Support channel</a> &middot; <a href="https://github.com/sponsors/shamilhabeebnelli">Sponsor</a></div></footer>
+<script>var ls=[].slice.call(document.querySelectorAll('.side a'));window.addEventListener('scroll',function(){var y=scrollY+120,cur=null;document.querySelectorAll('.mod').forEach(function(m){if(m.offsetTop<=y)cur=m.id});ls.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})});</script></body></html>
