@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clara - Telegram group management bot</title><meta name="description" content="Clara is a fast, free group management bot for Telegram. Moderation, antiflood, CAPTCHA, notes, filters, logs and more."><link rel="canonical" href="https://goclara.denelli.in/">
+<meta property="og:title" content="Clara - Telegram group management bot"><meta property="og:description" content="Clara is a fast, free group management bot for Telegram. Moderation, antiflood, CAPTCHA, notes, filters, logs and more."><meta property="og:url" content="https://goclara.denelli.in/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23a855f7'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Arial' font-weight='800' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0a14;--card:#15132a;--line:#2a2650;--fg:#ecebf7;--mut:#9a98b8;--a:#a855f7;--b:#ff7a45;--c:#38bdf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#2a1457 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#4a1f12 0,transparent 55%),var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--c);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:14px 28px;background:#0b0a14cc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--fg);font-size:18px}
+nav .logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));font-style:normal;color:#fff}
+nav .sp{flex:1}nav a.l{color:var(--mut)}nav a.l:hover{color:var(--fg);text-decoration:none}
+.btn{display:inline-block;padding:11px 20px;border-radius:12px;font-weight:700;border:1px solid var(--line);color:var(--fg);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 8px 30px #a855f755}
+.btn.p{background:linear-gradient(135deg,var(--a),var(--b));border:0;color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:88px 0 56px}
+.hero h1{font-size:60px;line-height:1.05;margin:0 0 18px;letter-spacing:-1.5px}
+.grad{background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:19px;max-width:560px}
+.live{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--mut);font-size:14px;margin-bottom:22px}
+.live b{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 #34d399aa;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px #34d39900}100%{box-shadow:0 0 0 0 #34d39900}}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 80px #a855f722;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.msg{padding:10px 14px;border-radius:14px;margin:8px 0;max-width:88%;font-size:15px}
+.msg.u{background:#2b2757;margin-left:auto}.msg.b{background:#1d1a3a;border:1px solid var(--line)}
+.msg code{color:var(--b)}
+h2{font-size:34px;margin:70px 0 8px;letter-spacing:-.5px}.sub{color:var(--mut);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--a)}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:14.5px}
+.soon{font-size:11px;padding:2px 8px;border-radius:99px;background:#ff7a4533;color:var(--b);margin-left:6px;vertical-align:middle}
+.band{margin:70px 0;padding:34px;border-radius:22px;background:linear-gradient(135deg,#a855f726,#ff7a4526);border:1px solid var(--line);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.band h3{margin:0 0 4px;font-size:24px}.band p{margin:0;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--mut);font-size:14px;text-align:center}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+/* docs */
+.docs{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:36px 0 60px}
+.side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding-right:8px}
+.side h4{margin:0 0 10px;color:var(--mut);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+.side a{display:block;padding:7px 12px;border-radius:9px;color:var(--mut);font-size:14.5px}
+.side a:hover,.side a.on{background:var(--card);color:var(--fg);text-decoration:none}
+.mod{padding:26px 0;border-bottom:1px solid var(--line);scroll-margin-top:84px}
+.mod h2{margin:0 0 12px;font-size:28px}
+.mod p{margin:0 0 12px;color:#d6d4ee}.mod h5{margin:20px 0 8px;font-size:14px;color:var(--b);text-transform:uppercase;letter-spacing:1px}
+.cmd{padding:9px 0;border-bottom:1px dashed #2a265066}.cmd code{color:var(--a);background:#a855f71a;padding:2px 8px;border-radius:7px;font-weight:600}
+pre{background:#100e22;border:1px solid var(--line);border-radius:12px;padding:12px 16px;overflow:auto;color:#ffd7c4;margin:8px 0}
+.ex{color:var(--mut);margin:10px 0 2px}.note{border-left:3px solid var(--b);padding:6px 14px;background:#ff7a4510;border-radius:0 10px 10px 0}
+.hint{color:var(--mut);font-size:15px}
+@media(max-width:860px){.hero,.docs{grid-template-columns:1fr}.hero h1{font-size:42px}.side{position:static;max-height:none}.chat{display:none}}
+</style></head><body><nav><a class="logo" href="/"><i>C</i>Clara</a><span class="sp"></span><a class="l" href="/#features">Features</a><a class="l" href="/docs/">Docs</a><a class="l" href="https://t.me/ClaraSupportChannel">Support</a><a class="btn p" href="https://t.me/goclarabot">Add to Telegram</a></nav>
+<div class="wrap"><section class="hero"><div>
+<div class="live"><b></b>Live now on Telegram</div>
+<h1>Keep your group <span class="grad">calm, clean and yours.</span></h1>
+<p>Clara is a group management bot for Telegram. Moderation, antiflood, CAPTCHA, notes, filters, log channels and a lot more, all one command away.</p>
+<div class="cta"><a class="btn p" href="https://t.me/goclarabot">Add Clara to your group</a><a class="btn" href="/docs/">Read the docs</a><a class="btn" href="https://t.me/ClaraSupportChannel">Support channel</a></div></div>
+<div class="chat"><div class="msg u"><code>/setflood 7</code></div><div class="msg b">Antiflood set to 7 messages in a row.</div>
+<div class="msg u"><code>/captcha on</code></div><div class="msg b">CAPTCHA enabled. New members must verify before they can talk.</div>
+<div class="msg u"><code>/tmute @spammer 2h</code></div><div class="msg b">Muted for 2 hours.</div></div></section>
+<h2 id="features">Everything a busy admin needs</h2><p class="sub">Add Clara, make her admin, and she gets to work. The full command list for every module is in the <a href="/docs/">docs</a>.</p>
+<div class="grid"><div class="card reveal"><h3>Moderation</h3><p>Ban, mute, kick and their timed, silent and delete variants. Warnings with limits and actions.</p></div><div class="card reveal"><h3>Antiflood &amp; Antiraid</h3><p>Stop flooders automatically and shut the door when a raid hits.</p></div><div class="card reveal"><h3>CAPTCHA</h3><p>Button, math and text challenges so only real people get to speak.</p></div><div class="card reveal"><h3>Blocklists &amp; Filters</h3><p>Block words, files and emoji, or reply to triggers with your own messages.</p></div><div class="card reveal"><h3>Notes &amp; Rules</h3><p>Save anything for later, and keep your chat rules one command away.</p></div><div class="card reveal"><h3>Locks</h3><p>Lock stickers, links, media and more with a single command.</p></div><div class="card reveal"><h3>Log Channels</h3><p>Keep a record of what your admins do, category by category.</p></div><div class="card reveal"><h3>Connections</h3><p>Manage a group's notes and filters from a private chat.</p></div><div class="card reveal"><h3>Clean Commands &amp; Service</h3><p>Auto-delete command spam and join, leave and pin service messages.</p></div><div class="card reveal"><h3>Reports &amp; Purges</h3><p>Let members call the admins, and clear whole stretches of chat in one go.</p></div><div class="card reveal"><h3>Import / Export</h3><p>Copy a chat's settings into another chat as a JSON file.</p></div><div class="card reveal"><h3>Languages</h3><p>Replies in the language your group speaks.</p></div></div>
+<div class="band reveal"><div><h3>Free to use, kept alive by people like you</h3><p>Send /donate to Clara in a private chat, or sponsor the project on GitHub.</p></div><a class="btn p" href="https://github.com/sponsors/shamilhabeebnelli">Sponsor on GitHub</a></div>
+<div class="band reveal"><div><h3>Need a hand?</h3><p>Ask questions and get news about Clara in the support channel.</p></div><a class="btn" href="https://t.me/ClaraSupportChannel">Open support channel</a></div>
+</div><footer><div class="wrap">&copy; 2026 Shamil Habeeb Nelli. All rights reserved. &middot; <a href="https://github.com/shamilhabeebnelli">GitHub</a> &middot; <a href="https://t.me/ClaraSupportChannel">Support channel</a> &middot; <a href="https://github.com/sponsors/shamilhabeebnelli">Sponsor</a></div></footer><script>var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.12});document.querySelectorAll('.reveal').forEach(function(n){o.observe(n)});</script></body></html>
